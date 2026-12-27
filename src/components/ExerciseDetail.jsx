@@ -1,0 +1,85 @@
+import { useParams } from "react-router";
+import { exercises } from "../data";
+import { useState } from "react";
+import "./ExerciseDetail.css";
+export default function ExerciseDetail() {
+  const { id } = useParams();
+  const exercise = exercises.find((exercise) => exercise.id === parseInt(id));
+  const [code, setCode] = useState("");
+  const [darkMode, setDarkMode] = useState(false);
+  const [checked, setChecked] = useState(null);
+  const handleCheck = () => {
+    if (code.trim() == "") setChecked("error");
+    else setChecked("success");
+  };
+  const handelReset = () =>{
+     setCode("");
+     setChecked(null);
+  }
+
+  if (!exercise) {
+    return <p>Exercise not found</p>;
+  }
+  return (
+    <div className="exercise-detail">
+      <div className="detail-layout">
+        <div className="info">
+          <h1>{exercise.title}</h1>
+          <p>
+            <strong>Position:</strong> {exercise.position}
+          </p>
+          <p>
+            <strong>Level:</strong> {exercise.level}
+          </p>
+          <p>
+            <strong>Description:</strong> {exercise.description}
+          </p>
+          <p>
+            <strong>Subject:</strong> {exercise.subject}
+          </p>
+          <p>
+            <strong>Prototype:</strong>
+          </p>
+          <pre className="expected">{exercise.prototype}</pre>
+
+          <p>
+            <strong>Example input:</strong>
+          </p>
+
+          <pre className="expected">{exercise.example_input}</pre>
+
+          <p>
+            <strong>Expected output:</strong>
+          </p>
+
+          <pre className="expected">{exercise.expected_output}</pre>
+        </div>
+        
+        <div className={`editor ${darkMode ? "code-dark" : "code-light"}`}>
+          <pre>You code here :</pre>
+          <textarea
+            value={code}
+            onChange={(e) => setCode(e.target.value)}
+            placeholder="Write your solution here..."
+          />
+          <div className="editor-btns">
+            <button onClick={() => setDarkMode(!darkMode)} className="btn-dark">
+              {darkMode ? "Light Mode" : "Dark Mode"}
+            </button>
+            <button onClick={handelReset} className="btn-reset">
+              Reset
+            </button>
+            <button onClick={handleCheck} className="btn-check">
+              Check
+            </button>
+
+          </div>
+          <div className="msg">
+            {checked == "error" && <p className="error">Not yet. Try again.</p>}
+            {checked === "success" && <p className="success">you got it!</p>}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
