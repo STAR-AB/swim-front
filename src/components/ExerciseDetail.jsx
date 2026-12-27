@@ -16,7 +16,10 @@ export default function ExerciseDetail() {
      setCode("");
      setChecked(null);
   }
-
+  const handelCode = (e) => {
+    setCode(e.target.value);
+    setChecked(null)
+  }
   if (!exercise) {
     return <p>Exercise not found</p>;
   }
@@ -59,7 +62,7 @@ export default function ExerciseDetail() {
           <pre>You code here :</pre>
           <textarea
             value={code}
-            onChange={(e) => setCode(e.target.value)}
+            onChange={(e) => handelCode(e)} 
             placeholder="Write your solution here..."
           />
           <div className="editor-btns">

@@ -23,6 +23,7 @@ body {
 .navbar h1 { font-size: 20px; margin: 0; }
 .navbar ul { display: flex; gap: 24px; margin: 0; padding: 0; }
 .navbar a { color: var(--text); text-decoration: none; padding: 10px 4px; }
+.navbar a:hover{text-decoration: underline; }
 
 .home, .exercise, .exercise-detail {
   max-width: 1000px;
