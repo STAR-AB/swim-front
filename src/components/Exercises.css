@@ -13,13 +13,13 @@
   padding: 10px;
   border-radius: var(--radius);
 }
-.locked{
+.locked {
   background-color: var(--gray);
 }
 .done {
   background-color: greenyellow;
 }
-.pending{
+.pending {
   background-color: rgb(255, 235, 104);
 }
 

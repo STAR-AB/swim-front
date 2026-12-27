@@ -1,8 +1,7 @@
 import { exercises } from "../data";
-import { progress } from "../data";
 import { Link } from "react-router";
 import "./Exercises.css";
-export default function Exercises() {
+export default function Exercises({ progress }) {
   const getStatus = (exerciseId) => {
     const row = progress.find((prog) => prog.exercise_id === exerciseId);
     if (!row) {
@@ -37,10 +36,7 @@ export default function Exercises() {
               Locked
             </button>
           ) : (
-            <Link
-              to={`/exercises/${exercise.id}`}
-              className={`button`}
-              >
+            <Link to={`/exercises/${exercise.id}`} className={`button`}>
               View Exercise
             </Link>
           )}

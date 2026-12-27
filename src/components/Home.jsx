@@ -15,7 +15,7 @@ export default function Home() {
           </div>
         ))}
       </div>
-      <Link to="/exercises" className="button" >
+      <Link to="/exercises" className="button">
         Start Practicing
       </Link>
     </div>

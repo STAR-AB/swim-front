@@ -12,14 +12,14 @@ export default function ExerciseDetail() {
     if (code.trim() == "") setChecked("error");
     else setChecked("success");
   };
-  const handelReset = () =>{
-     setCode("");
-     setChecked(null);
-  }
+  const handelReset = () => {
+    setCode("");
+    setChecked(null);
+  };
   const handelCode = (e) => {
     setCode(e.target.value);
-    setChecked(null)
-  }
+    setChecked(null);
+  };
   if (!exercise) {
     return <p>Exercise not found</p>;
   }
@@ -57,12 +57,12 @@ export default function ExerciseDetail() {
 
           <pre className="expected">{exercise.expected_output}</pre>
         </div>
-        
+
         <div className={`editor ${darkMode ? "code-dark" : "code-light"}`}>
           <pre>You code here :</pre>
           <textarea
             value={code}
-            onChange={(e) => handelCode(e)} 
+            onChange={(e) => handelCode(e)}
             placeholder="Write your solution here..."
           />
           <div className="editor-btns">
@@ -75,7 +75,6 @@ export default function ExerciseDetail() {
             <button onClick={handleCheck} className="btn-check">
               Check
             </button>
-
           </div>
           <div className="msg">
             {checked == "error" && <p className="error">Not yet. Try again.</p>}

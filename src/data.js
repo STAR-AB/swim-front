@@ -33,7 +33,8 @@ export const exercises = [
     title: "ft_putchar",
     level: "easy",
     subject: "Write a function that displays one character.",
-    description: "Learn how to use the write() function to display a single character.",
+    description:
+      "Learn how to use the write() function to display a single character.",
     prototype: "void ft_putchar(char c);",
     example_input: "'a'",
     expected_output: "a",
@@ -57,7 +58,8 @@ export const exercises = [
     title: "ft_print_numbers",
     level: "easy",
     subject: "Display all digits from 0 to 9, on one line.",
-    description: "Work with character codes and loops to display digits in order.",
+    description:
+      "Work with character codes and loops to display digits in order.",
     prototype: "void ft_print_numbers(void);",
     example_input: "(no input)",
     expected_output: "0123456789",
@@ -71,7 +73,7 @@ export const exercises = [
     subject: "Write a function that returns the length of a string.",
     description: "Understand how strings end with a null character in C.",
     prototype: "int ft_strlen(char *str);",
-    example_input: "\"hello\"",
+    example_input: '"hello"',
     expected_output: "5",
   },
   {
@@ -81,7 +83,8 @@ export const exercises = [
     title: "ft_swap",
     level: "medium",
     subject: "Swap the values of two integers using pointers.",
-    description: "Learn how pointers let a function change variables outside it.",
+    description:
+      "Learn how pointers let a function change variables outside it.",
     prototype: "void ft_swap(int *a, int *b);",
     example_input: "a = 1, b = 2",
     expected_output: "a = 2, b = 1",
@@ -90,5 +93,5 @@ export const exercises = [
 export const progress = [
   { exercise_id: 1, status: "done" },
   { exercise_id: 2, status: "pending" },
-  { exercise_id: 3 , status: "done"},
+  { exercise_id: 3, status: "done" },
 ];
