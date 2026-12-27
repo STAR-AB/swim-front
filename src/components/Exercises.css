@@ -8,3 +8,37 @@
   margin-bottom: 12px;
   justify-content: space-between;
 }
+
+.badge {
+  padding: 10px;
+  border-radius: var(--radius);
+}
+.locked{
+  background-color: var(--gray);
+}
+.done {
+  background-color: greenyellow;
+}
+.pending{
+  background-color: rgb(255, 235, 104);
+}
+
+.bar {
+  height: 16px;
+  border: 2px solid var(--text);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+.bar-fill {
+  height: 100%;
+  background: var(--blue);
+}
+.button-locked {
+  padding: 14px 28px;
+  border-radius: var(--radius);
+  background: var(--gray);
+  color: var(--grey-text);
+  font-weight: 600;
+  cursor: not-allowed;
+}
