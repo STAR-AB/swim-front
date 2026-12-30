@@ -2,12 +2,13 @@ import { exercises } from "../data";
 import { Link } from "react-router";
 import "./Exercises.css";
 export default function Exercises({ progress }) {
+  //get the exercise status from progress and return  locked
   const getStatus = (exerciseId) => {
-    const row = progress.find((prog) => prog.exercise_id === exerciseId);
-    if (!row) {
+    const ex = progress.find((prog) => prog.exercise_id === exerciseId);
+    if (!ex) {
       return "locked";
     }
-    return row.status;
+    return ex.status;
   };
   const nb_done = progress.filter((p) => p.status === "done").length;
   const total = exercises.length;

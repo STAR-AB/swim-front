@@ -13,10 +13,12 @@ export default function ExerciseDetail({handelExercices}) {
   const [darkMode, setDarkMode] = useState(false);
   // check btn for  the code 
   const [checked, setChecked] = useState(null);
+  //check if the code box is empty and unlock the next exercise 
   const handleCheck = () => {
     if (code.trim() == "") setChecked("error");
     else 
       {setChecked("success");
+        // this a callback to mark the exercise as done
         handelExercices(exercise.id)
       }
   };

@@ -9,6 +9,7 @@ import "./App.css";
 
 export default function App() {
   const [fakeProgress, setFakeProgress] = useState(progress);
+  //mark the exercise as done and unlock the next one
   function handelExercices (exerciceID){
     const progfake = fakeProgress.map((prsg)=>( prsg.exercise_id === exerciceID ? {...prsg , "status" : "done"} : prsg));
     setFakeProgress([...progfake, {"exercise_id" : exerciceID + 1 , "status":"pending"}])
