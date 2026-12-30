@@ -91,7 +91,5 @@ export const exercises = [
   },
 ];
 export const progress = [
-  { exercise_id: 1, status: "done" },
-  { exercise_id: 2, status: "pending" },
-  { exercise_id: 3, status: "done" },
+  { exercise_id: 1, status: "pending" }
 ];

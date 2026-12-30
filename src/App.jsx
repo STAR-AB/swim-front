@@ -9,6 +9,10 @@ import "./App.css";
 
 export default function App() {
   const [fakeProgress, setFakeProgress] = useState(progress);
+  function handelExercices (exerciceID){
+    const progfake = fakeProgress.map((prsg)=>( prsg.exercise_id === exerciceID ? {...prsg , "status" : "done"} : prsg));
+    setFakeProgress([...progfake, {"exercise_id" : exerciceID + 1 , "status":"pending"}])
+  }
   return (
     <div className="App">
       <Navbar />
@@ -17,9 +21,9 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route
           path="/exercises"
-          element={<Exercise progress={fakeProgress} />}
+          element={<Exercise progress={fakeProgress } />}
         />
-        <Route path="/exercises/:id" element={<ExerciseDetail />} />
+        <Route path="/exercises/:id" element={<ExerciseDetail handelExercices={handelExercices}  />} />
       </Routes>
     </div>
   );

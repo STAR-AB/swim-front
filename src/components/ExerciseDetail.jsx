@@ -2,15 +2,23 @@ import { useParams } from "react-router";
 import { exercises } from "../data";
 import { useState } from "react";
 import "./ExerciseDetail.css";
-export default function ExerciseDetail() {
+export default function ExerciseDetail({handelExercices}) {
+  //get the parametres from the user
   const { id } = useParams();
+  //find the exercise by his id
   const exercise = exercises.find((exercise) => exercise.id === parseInt(id));
+  //get the data from the textarea
   const [code, setCode] = useState("");
+  //dark mode btn
   const [darkMode, setDarkMode] = useState(false);
+  // check btn for  the code 
   const [checked, setChecked] = useState(null);
   const handleCheck = () => {
     if (code.trim() == "") setChecked("error");
-    else setChecked("success");
+    else 
+      {setChecked("success");
+        handelExercices(exercise.id)
+      }
   };
   const handelReset = () => {
     setCode("");
@@ -77,8 +85,8 @@ export default function ExerciseDetail() {
             </button>
           </div>
           <div className="msg">
-            {checked == "error" && <p className="error">Not yet. Try again.</p>}
-            {checked === "success" && <p className="success">you got it!</p>}
+            {checked === "error" && <p className="error">Not yet. Try again.</p>}
+            {checked === "success"  && <p className="success">you got it!</p>}
           </div>
         </div>
       </div>
