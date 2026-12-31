@@ -33,6 +33,7 @@ export const exercises = [
   {
     id: 1,
     step_id: 4,
+    lesson_id:1,
     position: 1,
     title: "ft_putchar",
     level: "easy",
@@ -46,6 +47,7 @@ export const exercises = [
   {
     id: 2,
     step_id: 4,
+    lesson_id:2,
     position: 2,
     title: "ft_print_alphabet",
     level: "easy",
@@ -58,6 +60,7 @@ export const exercises = [
   {
     id: 3,
     step_id: 4,
+    lesson_id:2,
     position: 3,
     title: "ft_print_numbers",
     level: "easy",
@@ -71,6 +74,7 @@ export const exercises = [
   {
     id: 4,
     step_id: 4,
+    lesson_id:3,
     position: 4,
     title: "ft_strlen",
     level: "medium",
@@ -83,6 +87,7 @@ export const exercises = [
   {
     id: 5,
     step_id: 4,
+    lesson_id:4,
     position: 5,
     title: "ft_swap",
     level: "medium",

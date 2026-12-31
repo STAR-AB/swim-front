@@ -55,6 +55,7 @@ export default function ExerciseDetail({ completeExercise, progress }) {
           {/* Left side: the subject */}
           <div className="info">
             <h1>{exercise.title}</h1>
+            <Link to={`/lesson/${exercise.lesson_id}`} className="button" >Read the lesson first</Link>
             <p>
               <strong>Position:</strong> {exercise.position}
             </p>
