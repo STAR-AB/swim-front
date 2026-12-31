@@ -6,6 +6,7 @@ export default function Home() {
       <h1>How to become a student at 1337</h1>
 
       <div className="steps">
+        {/* One card per step of the roadmap */}
         {steps.map((step) => (
           <div key={step.id} className="step">
             <h2>

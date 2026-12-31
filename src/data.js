@@ -1,3 +1,6 @@
+// Fake data: it will come from the Laravel API later.
+
+// The 5 steps of the roadmap, shown on the Home page
 export const steps = [
   {
     id: 1,
@@ -25,6 +28,7 @@ export const steps = [
     content: "If you pass, you become a student.",
   },
 ];
+// The C exercises. step_id: 4 means they belong to the "Piscine" step
 export const exercises = [
   {
     id: 1,
@@ -90,6 +94,8 @@ export const exercises = [
     expected_output: "a = 2, b = 1",
   },
 ];
-export const progress = [
+// The progress of the student: one row per unlocked exercise.
+// status is "pending" or "done". No row means the exercise is locked.
+export const fakeProgress = [
   { exercise_id: 1, status: "pending" }
 ];

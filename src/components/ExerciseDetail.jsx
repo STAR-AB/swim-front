@@ -2,40 +2,45 @@ import { useParams } from "react-router";
 import { exercises } from "../data";
 import { useState } from "react";
 import "./ExerciseDetail.css";
-export default function ExerciseDetail({handelExercises}) {
-  //get the parametres from the user
+export default function ExerciseDetail({completeExercise}) {
+  // Get the id from the URL. It is text, for example "4"
   const { id } = useParams();
-  //find the exercise by his id
-  const exercise = exercises.find((exercise) => exercise.id === parseInt(id));
-  //get the data from the textarea
+  // Find the exercise. parseInt changes "4" into the number 4
+  const exercise = exercises.find((item) => item.id === parseInt(id));
+  // The code written in the textarea
   const [code, setCode] = useState("");
-  //dark mode btn
+  // true: dark editor, false: light editor
   const [darkMode, setDarkMode] = useState(false);
-  // check btn for  the code 
-  const [checked, setChecked] = useState(null);
-  //check if the code box is empty and unlock the next exercise 
+  // Result of the check: null (not checked yet), "error" or "success"
+  const [result, setResult] = useState(null);
+  // Fake check: any text is accepted, an empty box is an error.
+  // The real grader will replace it later
   const handleCheck = () => {
-    if (code.trim() == "") setChecked("error");
+    if (code.trim() == "") setResult("error");
     else 
-      {setChecked("success");
-        // this a callback to mark the exercise as done
-        handelExercises(exercise.id)
+      {setResult("success");
+        // Function received from App: marks it as done and unlocks the next one
+        completeExercise(exercise.id)
       }
   };
-  const handelReset = () => {
+  // Empty the box and remove the message
+  const handleReset = () => {
     setCode("");
-    setChecked(null);
+    setResult(null);
   };
-  const handelCode = (e) => {
+  // Save what the student types, and remove the old message
+  const handleCodeChange = (e) => {
     setCode(e.target.value);
-    setChecked(null);
+    setResult(null);
   };
+  // The id in the URL does not exist, for example /exercises/99
   if (!exercise) {
     return <p>Exercise not found</p>;
   }
   return (
     <div className="exercise-detail">
       <div className="detail-layout">
+        {/* Left side: the subject */}
         <div className="info">
           <h1>{exercise.title}</h1>
           <p>
@@ -68,18 +73,19 @@ export default function ExerciseDetail({handelExercises}) {
           <pre className="expected">{exercise.expected_output}</pre>
         </div>
 
+        {/* Right side: the code box, the buttons and the message */}
         <div className={`editor ${darkMode ? "code-dark" : "code-light"}`}>
           <pre>You code here :</pre>
           <textarea
             value={code}
-            onChange={(e) => handelCode(e)}
+            onChange={(e) => handleCodeChange(e)}
             placeholder="Write your solution here..."
           />
           <div className="editor-btns">
             <button onClick={() => setDarkMode(!darkMode)} className="btn-dark">
               {darkMode ? "Light Mode" : "Dark Mode"}
             </button>
-            <button onClick={handelReset} className="btn-reset">
+            <button onClick={handleReset} className="btn-reset">
               Reset
             </button>
             <button onClick={handleCheck} className="btn-check">
@@ -87,8 +93,8 @@ export default function ExerciseDetail({handelExercises}) {
             </button>
           </div>
           <div className="msg">
-            {checked === "error" && <p className="error">Not yet. Try again.</p>}
-            {checked === "success"  && <p className="success">you got it!</p>}
+            {result === "error" && <p className="error">Not yet. Try again.</p>}
+            {result === "success"  && <p className="success">you got it!</p>}
           </div>
         </div>
       </div>
