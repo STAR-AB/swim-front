@@ -2,7 +2,7 @@ import { useParams } from "react-router";
 import { exercises } from "../data";
 import { useState } from "react";
 import "./ExerciseDetail.css";
-export default function ExerciseDetail({handelExercices}) {
+export default function ExerciseDetail({handelExercises}) {
   //get the parametres from the user
   const { id } = useParams();
   //find the exercise by his id
@@ -19,7 +19,7 @@ export default function ExerciseDetail({handelExercices}) {
     else 
       {setChecked("success");
         // this a callback to mark the exercise as done
-        handelExercices(exercise.id)
+        handelExercises(exercise.id)
       }
   };
   const handelReset = () => {
