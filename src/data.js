@@ -99,3 +99,50 @@ export const exercises = [
 export const fakeProgress = [
   { exercise_id: 1, status: "pending" }
 ];
+// Short lessons to read before the exercises
+export const lessons = [
+  {
+    id: 1,
+    title: "Display something with write",
+    content: "write sends characters to the screen. It needs 3 things: where to write (1 means the screen), the address of what to write, and how many characters.",
+    example: `#include <unistd.h>
+
+int main(void)
+{
+    write(1, "A", 1);
+    return (0);
+}`,
+  },
+  {
+    id: 2,
+    title: "Characters and loops",
+    content: "In C, a character is a number: 'a' is 97 and 'b' is 98. So 'a' + 1 gives 'b'. A while loop repeats the same code until its condition is false.",
+    example: `int i = 0;
+
+while (i < 5)
+{
+    write(1, "*", 1);
+    i++;
+}`,
+  },
+  {
+    id: 3,
+    title: "Strings",
+    content: "A string is a row of characters in memory. It always ends with a special character, \\0, that marks the end.",
+    example: `char str[] = "hi";
+
+// str[0] is 'h'
+// str[1] is 'i'
+// str[2] is '\\0'`,
+  },
+  {
+    id: 4,
+    title: "Pointers",
+    content: "A pointer stores the address of a variable. & gives the address, and * goes to that address to read or change the value.",
+    example: `int n = 5;
+int *p = &n;
+
+*p = 10;
+// n is now 10`,
+  },
+];
