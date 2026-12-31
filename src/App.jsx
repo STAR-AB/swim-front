@@ -1,6 +1,7 @@
 import { Routes, Route } from "react-router";
 import Home from "./components/Home";
 import Navbar from "./components/Navbar";
+import LessonDetail from "./components/LessonDetail";
 import Exercises from "./components/Exercises";
 import ExerciseDetail from "./components/ExerciseDetail";
 import { fakeProgress, exercises } from "./data";
@@ -46,15 +47,14 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/exercises" element={<Exercises progress={progress} />} />
-        <Route
-          path="/exercises/:id"
-          element={
+        <Route path="/exercises/:id" element={
             <ExerciseDetail
               completeExercise={completeExercise}
               progress={progress}
             />
           }
         />
+        <Route path="/lesson/:id" element={<LessonDetail/>}/>
       </Routes>
     </div>
   );
